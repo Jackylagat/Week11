@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-import mysql.connector
+
 
 class DBConnect:
     @staticmethod
