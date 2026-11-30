@@ -13,9 +13,9 @@ class Controller:
         self._view._lst_result.controls.append(ft.Text(f'{grafo}'))
 
         # Qua gestisco le collaborazioni più frequenti
-        top_collabs = self._model.getTopCollaborators()
+        top_collabs = self._model.getTopCollaborations()
         for c in top_collabs:
-            self._view._lst_result.append(ft.Text(f'{c}'))
+            self._view._lst_result.controls.append(ft.Text(f'{c}'))
 
         self._view.update_page()
 
@@ -23,8 +23,4 @@ class Controller:
 
 
     def handleConnectedComponent(self, e):
-        grafo = self._model.createGraph()
-        self._view._lst_result.controls.clear()
-        self._view._lst_result.controls.append(ft.Text(f'{grafo}'))
-
-        self._view._lst_result.update()
+        pass

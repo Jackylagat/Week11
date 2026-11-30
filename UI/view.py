@@ -16,16 +16,16 @@ class View:
             ft.Text("Pubblicazioni scientifiche", color="pink", size=24)
         )
 
-        self._btnCreateGraph = ft.ElevatedButton(
-            text="Crea grafo",
+        self._btnCreateGraph = ft.Button(
+            "Crea grafo",
             on_click=self._controller.handleCreateGraph,
             bgcolor="pink",
             color="white",
             width=180,
         )
         self._txtAuthorId = ft.TextField(label="ID autore", width=170, border_color="pink")
-        self._btnConnectedComponent = ft.ElevatedButton(
-            text="Componente connessa",
+        self._btnConnectedComponent = ft.Button(
+            "Componente connessa",
             on_click=self._controller.handleConnectedComponent,
             bgcolor="pink",
             color="white",

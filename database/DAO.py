@@ -1,4 +1,4 @@
-from DB_connect import DBConnect
+from database.DB_connect import DBConnect
 from model.author import Author
 from model.collaboration import Collaboration
 
