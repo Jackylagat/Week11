@@ -20,8 +20,6 @@ class Controller:
         self._view.update_page()
 
 
-
-
     def handleConnectedComponent(self, e):
         autore = self._view._txtAuthorId.value
         try:
