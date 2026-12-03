@@ -23,8 +23,20 @@ class Controller:
 
 
     def handleConnectedComponent(self, e):
-        grafo = self._model.createGraph()
-        self._view._lst_result.controls.clear()
-        self._view._lst_result.controls.append(ft.Text(f'{grafo}'))
+        autore = self._view._txtAuthorId.value
+        try:
+            id_autore = int(autore)
+        except:
+            self._view.alert('Devi inserire un numero intero!')
+            return
 
-        self._view._lst_result.update()
+        if id_autore not in self._model._dizionario_autori:
+            self._view.alert('Devi inserire un id valido!')
+            return
+        nodo_sorgente = self._model._dizionario_autori[id_autore]
+        albero = self._model.calcola_componente_connessa(nodo_sorgente)
+        lista = self._model.visita_in_profondita_ricorsiva(nodo_sorgente)
+        print(lista)
+
+
+
