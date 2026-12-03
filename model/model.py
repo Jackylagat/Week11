@@ -101,4 +101,28 @@ class Model:
 
 
 
+    def calcola_componente_connessa(self, nodo_sorgente):
+        albero = nx.dfs_tree(self._grafo, nodo_sorgente)
+        return albero
+
+
+
+    def visita_in_profondita_ricorsiva(self, nodo_sorgente):
+        visitati = set() # insieme per tenere traccia dei nodi già visitati
+        elenco_di_nodi = [] # lista per tenere in ordine i nodi dell'albero di visita
+
+        # faccio partire la ricorsione
+        def ricorsione(nodo):
+            visitati.add(nodo)
+            elenco_di_nodi.append(nodo)
+            for vicino in self._grafo.neighbors(nodo):
+                if vicino not in visitati:
+                    ricorsione(vicino)
+
+        ricorsione(nodo_sorgente)
+        return elenco_di_nodi
+
+
+
+
 
