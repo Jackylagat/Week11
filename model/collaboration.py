@@ -1,4 +1,3 @@
-from database.DAO import DAO
 from dataclasses import dataclass
 from model.author import Author
 
